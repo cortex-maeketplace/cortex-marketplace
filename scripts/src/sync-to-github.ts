@@ -124,7 +124,7 @@ async function getRemoteTree(): Promise<{
   }
 }
 
-async function main() {
+export async function syncToGithub(): Promise<{ commitSha: string | null; uploaded: number; unchanged: number } | null> {
   console.log(`Syncing workspace -> github.com/${OWNER}/${REPO}@${BRANCH}`);
   const ig = buildIgnore();
   const local = walk(ROOT, ig);
@@ -151,7 +151,7 @@ async function main() {
 
   if (toUpload.length === 0 && parentSha) {
     console.log("Nothing to sync.");
-    return;
+    return { commitSha: null, uploaded: 0, unchanged: tree.length };
   }
 
   // Upload changed blobs (concurrent)
@@ -202,9 +202,13 @@ async function main() {
 
   console.log(`\nDone! Commit ${commit.sha.slice(0, 7)} pushed.`);
   console.log(`View: https://github.com/${OWNER}/${REPO}/commit/${commit.sha}`);
+  return { commitSha: commit.sha, uploaded: toUpload.length, unchanged: tree.length - toUpload.length };
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+const isMain = import.meta.url === `file://${process.argv[1]}`;
+if (isMain) {
+  syncToGithub().catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
+}

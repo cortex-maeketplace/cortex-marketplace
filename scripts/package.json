@@ -6,6 +6,7 @@
   "scripts": {
     "hello": "tsx ./src/hello.ts",
     "sync": "tsx ./src/sync-to-github.ts",
+    "sync:watch": "tsx ./src/sync-watch.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "devDependencies": {
