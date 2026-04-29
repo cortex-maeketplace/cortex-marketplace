@@ -444,6 +444,9 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 25.3.5
+      ignore:
+        specifier: ^7.0.5
+        version: 7.0.5
       tsx:
         specifier: 'catalog:'
         version: 4.21.0
